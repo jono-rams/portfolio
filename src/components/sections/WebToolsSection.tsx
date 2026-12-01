@@ -52,7 +52,7 @@ export default function WebToolsSection() {
       <div className="text-center mb-12">
         <h2 className="text-4xl font-bold">Free Web Tools</h2>
         <p className="text-text-secondary mt-2">
-          Fast, privacy-first browser utilities hosted on subdomains of jono-rams.work.
+          Fast, privacy-first browser utilities.
         </p>
       </div>
 

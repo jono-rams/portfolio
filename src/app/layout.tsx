@@ -14,6 +14,9 @@ const GA_TRACKING_ID = process.env.GA_TRACKING_ID;
 export const metadata: Metadata = {
   title: 'Jonathan Rampersad - Software Developer',
   description: 'The portfolio of a passionate software developer.',
+  other: {
+    'google-adsense-account': 'ca-pub-3013644070225660',
+  },
 };
 
 export default function RootLayout({

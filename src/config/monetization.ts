@@ -12,11 +12,7 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
 export const ADSENSE_SLOTS = {
   homeInline: 'PENDING_HOME_INLINE_SLOT',
   projectsInline: 'PENDING_PROJECTS_INLINE_SLOT',
-  projectsLeftRail: 'PENDING_PROJECTS_LEFT_RAIL_SLOT',
-  projectsRightRail: 'PENDING_PROJECTS_RIGHT_RAIL_SLOT',
-  contactLeftRail: 'PENDING_CONTACT_LEFT_RAIL_SLOT',
-  contactRightRail: 'PENDING_CONTACT_RIGHT_RAIL_SLOT',
-  contactMobileRect: 'PENDING_CONTACT_RECT_SLOT',
+  contactInline: 'PENDING_CONTACT_INLINE_SLOT',
 } as const;
 
 export const GUMROAD_SUPPORT_URL = 'https://rampersadjonathan.gumroad.com/l/bczhgb';

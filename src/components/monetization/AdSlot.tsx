@@ -12,19 +12,17 @@ declare global {
   }
 }
 
-type AdSlotFormat = 'horizontal' | 'rectangle' | 'vertical' | 'auto';
+type AdSlotFormat = 'horizontal' | 'rectangle' | 'auto';
 
 type AdSlotProps = {
   slot: string;
   format?: AdSlotFormat;
-  contained?: boolean;
   className?: string;
 };
 
 const RESERVED_HEIGHT_CLASSES: Record<AdSlotFormat, string> = {
   horizontal: 'h-[100px] sm:h-[90px]',
   rectangle: 'h-[250px]',
-  vertical: 'h-[600px]',
   auto: 'h-[100px] sm:h-[90px]',
 };
 
@@ -35,7 +33,6 @@ const RESERVED_HEIGHT_CLASSES: Record<AdSlotFormat, string> = {
 export default function AdSlot({
   slot,
   format = 'horizontal',
-  contained = true,
   className = '',
 }: AdSlotProps) {
   const insRef = useRef<HTMLModElement | null>(null);
@@ -67,35 +64,29 @@ export default function AdSlot({
 
   const heightClass = RESERVED_HEIGHT_CLASSES[format];
 
-  const slotBox = (
-    <div
-      className={`w-full ${heightClass} overflow-hidden rounded-lg border border-line bg-surface/50 flex items-center justify-center`}
-    >
-      {isPlaceholder ? (
-        <p className="text-[length:var(--text-sm)] text-text-secondary/75 select-none">
-          Sponsored space
-        </p>
-      ) : (
-        <ins
-          ref={insRef}
-          className="adsbygoogle block w-full h-full"
-          style={{ display: 'block', width: '100%', height: '100%' }}
-          data-ad-client={ADSENSE_CLIENT_ID}
-          data-ad-slot={slot}
-          data-ad-format={format}
-          data-full-width-responsive="true"
-        />
-      )}
-    </div>
-  );
-
   return (
     <aside aria-label="Sponsored content" className={`w-full ${className}`}>
-      {contained ? (
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">{slotBox}</div>
-      ) : (
-        slotBox
-      )}
+      <div className="max-w-6xl mx-auto px-6 sm:px-8">
+        <div
+          className={`w-full ${heightClass} overflow-hidden rounded-lg border border-line bg-surface/50 flex items-center justify-center`}
+        >
+          {isPlaceholder ? (
+            <p className="text-[length:var(--text-sm)] text-text-secondary/75 select-none">
+              Sponsored space
+            </p>
+          ) : (
+            <ins
+              ref={insRef}
+              className="adsbygoogle block w-full h-full"
+              style={{ display: 'block', width: '100%', height: '100%' }}
+              data-ad-client={ADSENSE_CLIENT_ID}
+              data-ad-slot={slot}
+              data-ad-format={format}
+              data-full-width-responsive="true"
+            />
+          )}
+        </div>
+      </div>
     </aside>
   );
 }

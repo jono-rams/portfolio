@@ -55,7 +55,7 @@ const ProjectList = ({ projects }: ProjectListProps) => {
       </div>
 
       {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => (
             <ProjectCard
               key={project.title}

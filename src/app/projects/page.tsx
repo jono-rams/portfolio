@@ -4,19 +4,29 @@ import WebToolsSection from '@/components/sections/WebToolsSection';
 
 export const revalidate = 3600;
 
+/**
+ * Projects archive page displaying Firestore-backed projects and the Free Web Tools grid.
+ */
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
   return (
     <>
-      <section id="projects" className="py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold">Projects</h2>
-          <p className="text-text-secondary mt-2">Here are some of my favorite projects.</p>
+      <section id="projects" className="pt-28 pb-20 sm:pt-36">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8">
+          <div className="max-w-2xl mb-12">
+            <h1 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-bold tracking-[-0.04em] leading-[1.02] text-text-main">
+              Projects
+            </h1>
+            <p className="text-[length:var(--text-body)] text-text-secondary mt-4 max-w-[60ch]">
+              Selected software systems, developer utilities, and web applications built across Python, C++, and TypeScript.
+            </p>
+          </div>
+          <ProjectList projects={projects} />
         </div>
-        <ProjectList projects={projects} />
       </section>
-      <WebToolsSection />
+
+      <WebToolsSection variant="grid" />
     </>
   );
 }

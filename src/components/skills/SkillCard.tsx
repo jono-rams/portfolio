@@ -4,22 +4,22 @@ type SkillCardProps = {
   skill: Skill;
 };
 
+/**
+ * Renders a single technical capability cell inside the ruled skills grid.
+ */
 const SkillCard = ({ skill }: SkillCardProps) => {
   return (
-    <div className="bg-surface p-6 rounded-lg shadow-lg flex flex-col h-full">
-      <h3 className="text-2xl font-bold text-accent mb-2">{skill.name}</h3>
-      <p className="text-text-secondary flex-grow mb-4">{skill.description}</p>
-      <div className="flex flex-wrap gap-2">
-        {skill.keywords.map((keyword) => (
-          <span
-            key={keyword}
-            className="bg-primary bg-opacity-20 text-white text-sm font-semibold px-2.5 py-0.5 rounded-full"
-          >
-            {keyword}
-          </span>
-        ))}
-      </div>
-    </div>
+    <article className="bg-surface p-7 sm:p-8 flex flex-col h-full">
+      <h3 className="font-display text-[length:var(--text-body)] font-semibold text-text-main mb-2.5 tracking-[-0.01em]">
+        {skill.name}
+      </h3>
+      <p className="text-[length:var(--text-body)] text-text-secondary flex-grow mb-5 max-w-[55ch]">
+        {skill.description}
+      </p>
+      <p className="text-[length:var(--text-sm)] text-text-secondary pt-4 border-t border-line">
+        {skill.keywords.join(' · ')}
+      </p>
+    </article>
   );
 };
 

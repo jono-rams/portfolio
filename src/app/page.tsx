@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { getHomePageContent } from '@/lib/data';
 import CustomButton from '@/components/ui/CustomButton';
+import AdSlot from '@/components/monetization/AdSlot';
 import SkillsSection from '@/components/sections/SkillsSection';
 import WebToolsSection from '@/components/sections/WebToolsSection';
+import { ADSENSE_SLOTS } from '@/config/monetization';
 
 export const revalidate = 3600;
 
@@ -53,6 +55,12 @@ export default async function HomePage() {
       </section>
 
       <WebToolsSection variant="interactive" />
+
+      <AdSlot
+        slot={ADSENSE_SLOTS.homeInline}
+        format="horizontal"
+        className="py-8 border-t border-line"
+      />
 
       <SkillsSection />
 

@@ -12,6 +12,8 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
 export const ADSENSE_SLOTS = {
   homeInline: 'PENDING_HOME_INLINE_SLOT',
   projectsInline: 'PENDING_PROJECTS_INLINE_SLOT',
+  projectsSidebar: 'PENDING_PROJECTS_SIDEBAR_SLOT',
+  contactSidebar: 'PENDING_CONTACT_SIDEBAR_SLOT',
 } as const;
 
 export const GUMROAD_SUPPORT_URL = 'https://rampersadjonathan.gumroad.com/l/bczhgb';

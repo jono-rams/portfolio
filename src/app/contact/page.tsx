@@ -1,6 +1,8 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { getContactPageContent } from '@/lib/data';
 import ContactForm from '@/components/forms/ContactForm';
+import AdSlot from '@/components/monetization/AdSlot';
+import { ADSENSE_SLOTS } from '@/config/monetization';
 
 export const revalidate = 3600;
 
@@ -86,6 +88,14 @@ export default async function ContactPage() {
                   aria-hidden="true"
                 />
               </a>
+            </div>
+
+            <div className="pt-2">
+              <AdSlot
+                slot={ADSENSE_SLOTS.contactSidebar}
+                format="rectangle"
+                contained={false}
+              />
             </div>
           </div>
         </div>

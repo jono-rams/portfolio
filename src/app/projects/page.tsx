@@ -7,8 +7,8 @@ import { ADSENSE_SLOTS } from '@/config/monetization';
 export const revalidate = 3600;
 
 /**
- * Projects archive page displaying Firestore-backed projects, a reserved ad slot,
- * and the Free Web Tools grid.
+ * Projects archive page displaying Firestore-backed projects with a sticky desktop side ad,
+ * a reserved inline ad slot, and the Free Web Tools grid.
  */
 export default async function ProjectsPage() {
   const projects = await getProjects();
@@ -25,7 +25,20 @@ export default async function ProjectsPage() {
               Selected software systems, developer utilities, and web applications built across Python, C++, and TypeScript.
             </p>
           </div>
-          <ProjectList projects={projects} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_300px] gap-8 items-start">
+            <div className="min-w-0">
+              <ProjectList projects={projects} />
+            </div>
+
+            <div className="hidden lg:block lg:sticky lg:top-24">
+              <AdSlot
+                slot={ADSENSE_SLOTS.projectsSidebar}
+                format="vertical"
+                contained={false}
+              />
+            </div>
+          </div>
         </div>
       </section>
 

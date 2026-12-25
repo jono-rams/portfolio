@@ -28,7 +28,7 @@ const RESERVED_HEIGHT_CLASSES: Record<AdSlotFormat, string> = {
 
 /**
  * Zero-CLS Google AdSense container safe for React 19 Strict Mode and App Router transitions.
- * Renders a restrained reserved-height placeholder until a live numeric slot ID is configured.
+ * Reserves exact height with a restrained surface tint until a live numeric slot ID is configured.
  */
 export default function AdSlot({
   slot,
@@ -68,11 +68,11 @@ export default function AdSlot({
     <aside aria-label="Sponsored content" className={`w-full ${className}`}>
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         <div
-          className={`w-full ${heightClass} overflow-hidden rounded-lg border border-line bg-surface/50 flex items-center justify-center`}
+          className={`w-full ${heightClass} overflow-hidden rounded-md bg-surface/60 flex items-center justify-center`}
         >
           {isPlaceholder ? (
-            <p className="text-[length:var(--text-sm)] text-text-secondary/75 select-none">
-              Sponsored space
+            <p className="text-[length:var(--text-sm)] text-text-secondary/70 select-none">
+              Sponsored
             </p>
           ) : (
             <ins

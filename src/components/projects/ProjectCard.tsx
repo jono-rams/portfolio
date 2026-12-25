@@ -12,10 +12,12 @@ type ProjectCardProps = {
 };
 
 /**
- * Renders a single portfolio project with framed media, description, tech stack line, and outbound links.
+ * Renders a single portfolio project with borderless media framing, full-card clickable primary target,
+ * visible outbound cue, and optional independent source link.
  */
 const ProjectCard = ({ project, isPriority = false }: ProjectCardProps) => {
-  const liveLinkText = project.category === 'Python' ? 'Package site' : 'Live site';
+  const primaryUrl = project.liveUrl || project.githubUrl;
+  const hasSecondarySource = Boolean(project.liveUrl && project.githubUrl);
 
   const handleLinkClick = () => {
     trackProjectClick(project.title);
@@ -23,65 +25,73 @@ const ProjectCard = ({ project, isPriority = false }: ProjectCardProps) => {
   };
 
   return (
-    <article className="bg-surface border border-line rounded-lg flex flex-col group overflow-hidden transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong">
-      <div className="relative aspect-[16/9] w-full bg-surface-subtle overflow-hidden border-b border-line">
+    <article className="relative flex flex-col group">
+      <div className="relative aspect-[16/9] w-full rounded-lg bg-surface overflow-hidden mb-4">
         {project.imageUrl ? (
           <Image
             src={project.imageUrl}
-            alt={`${project.title} screenshot`}
+            alt={`${project.title} preview`}
             fill
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
             priority={isPriority}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
           <div className="flex items-center justify-center h-full text-[length:var(--text-sm)] text-text-secondary">
-            <p>Preview unavailable</p>
+            <span>{project.title}</span>
           </div>
         )}
       </div>
 
-      <div className="p-6 flex flex-col flex-grow">
+      <div className="flex flex-col flex-grow">
         <div className="flex items-baseline justify-between gap-3 mb-2">
-          <h3 className="font-display text-[length:var(--text-body)] font-semibold text-text-main tracking-[-0.01em]">
-            {project.title}
+          <h3 className="font-display text-[length:var(--text-body)] font-semibold text-text-main tracking-[-0.01em] group-hover:text-accent transition-colors duration-200">
+            {primaryUrl ? (
+              <a
+                href={primaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleLinkClick}
+                className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:underline"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
           </h3>
-          <span className="text-[length:var(--text-sm)] text-text-secondary shrink-0">
-            {project.category}
-          </span>
+          {primaryUrl && (
+            <ArrowUpRight
+              className="w-4 h-4 text-accent shrink-0"
+              aria-hidden="true"
+            />
+          )}
         </div>
 
-        <p className="text-[length:var(--text-body)] text-text-secondary flex-grow mb-5">
+        <p className="text-[length:var(--text-body)] text-text-secondary flex-grow mb-4">
           {project.description}
         </p>
 
-        <p className="text-[length:var(--text-sm)] text-text-secondary mb-5">
-          {project.techStack.join(' · ')}
-        </p>
+        <div className="mt-auto flex items-center justify-between gap-4 pt-3 border-t border-line">
+          <ul
+            aria-label="Technologies used"
+            className="flex flex-wrap gap-x-3 gap-y-1 text-[length:var(--text-sm)] text-text-secondary"
+          >
+            {project.techStack.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
 
-        <div className="mt-auto flex items-center gap-5 pt-4 border-t border-line text-[length:var(--text-sm)] font-medium">
-          {project.githubUrl && (
+          {hasSecondarySource && project.githubUrl && (
             <a
               onClick={handleLinkClick}
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-text-secondary hover:text-text-main transition-colors duration-200"
+              className="relative z-10 inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium text-text-secondary hover:text-text-main transition-colors duration-200 shrink-0"
             >
               <Github className="w-4 h-4" aria-hidden="true" />
               <span>Source</span>
-            </a>
-          )}
-          {project.liveUrl && (
-            <a
-              onClick={handleLinkClick}
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-accent hover:text-accent-hover transition-colors duration-200"
-            >
-              <span>{liveLinkText}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           )}
         </div>

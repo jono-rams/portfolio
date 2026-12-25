@@ -6,6 +6,7 @@ import CustomButton from '../ui/CustomButton';
 
 /**
  * Contact form protected by Cloudflare Turnstile and backed by /api/contact.
+ * Uses CSS :user-invalid to show field validation errors only after user interaction.
  */
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -31,7 +32,7 @@ export default function ContactForm() {
 
     if (!token) {
       setStatus('error');
-      setErrorMsg('Security verification is incomplete. Please wait a moment.');
+      setErrorMsg('Wait for security verification to complete before sending.');
       return;
     }
 
@@ -55,7 +56,7 @@ export default function ContactForm() {
 
       if (!response.ok) {
         const body = await response.json();
-        throw new Error(body.message || 'Something went wrong');
+        throw new Error(body.message || 'Unable to send message');
       }
 
       setStatus('success');
@@ -63,7 +64,7 @@ export default function ContactForm() {
     } catch (error: unknown) {
       setStatus('error');
       setErrorMsg(
-        error instanceof Error ? error.message : 'Something went wrong'
+        error instanceof Error ? error.message : 'Unable to send message'
       );
       setToken(null);
     }
@@ -71,22 +72,22 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="py-8">
+      <div className="py-6" role="status">
         <p className="font-display text-[length:var(--text-body)] font-semibold text-text-main">
           Message sent
         </p>
         <p className="text-[length:var(--text-body)] text-text-secondary mt-2">
-          Thank you for reaching out. I will get back to you soon.
+          Thank you for reaching out. I will reply soon.
         </p>
       </div>
     );
   }
 
   const inputStyles =
-    'w-full rounded-md border border-line-strong bg-background px-3.5 py-2.5 text-[length:var(--text-body)] text-text-main placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
+    'field-input w-full rounded-md border border-line-strong bg-surface px-3.5 py-2.5 text-[length:var(--text-body)] text-text-main placeholder:text-text-secondary/60 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5 max-w-xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="space-y-1.5">
           <label
@@ -100,11 +101,14 @@ export default function ContactForm() {
             type="text"
             name="name"
             autoComplete="name"
-            placeholder="Your name"
             required
             className={inputStyles}
           />
+          <p className="field-error text-[length:var(--text-sm)] text-destructive">
+            Enter your name.
+          </p>
         </div>
+
         <div className="space-y-1.5">
           <label
             htmlFor="contact-email"
@@ -121,6 +125,9 @@ export default function ContactForm() {
             required
             className={inputStyles}
           />
+          <p className="field-error text-[length:var(--text-sm)] text-destructive">
+            Enter a valid email address.
+          </p>
         </div>
       </div>
 
@@ -135,10 +142,12 @@ export default function ContactForm() {
           id="contact-subject"
           type="text"
           name="subject"
-          placeholder="What is this regarding?"
           required
           className={inputStyles}
         />
+        <p className="field-error text-[length:var(--text-sm)] text-destructive">
+          Enter a subject.
+        </p>
       </div>
 
       <div className="space-y-1.5">
@@ -151,11 +160,13 @@ export default function ContactForm() {
         <textarea
           id="contact-message"
           name="message"
-          placeholder="Tell me about your project or question..."
           rows={5}
           required
           className={inputStyles}
         />
+        <p className="field-error text-[length:var(--text-sm)] text-destructive">
+          Enter a message.
+        </p>
       </div>
 
       <div className="pt-1">
@@ -164,7 +175,7 @@ export default function ContactForm() {
           siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
           onSuccess={(verifiedToken) => {
             setToken(verifiedToken);
-            if (errorMsg === 'Security verification is incomplete. Please wait a moment.') {
+            if (errorMsg === 'Wait for security verification to complete before sending.') {
               setErrorMsg('');
               setStatus('idle');
             }
@@ -172,7 +183,7 @@ export default function ContactForm() {
           onExpire={() => setToken(null)}
           onError={() => {
             setStatus('error');
-            setErrorMsg('Security challenge failed. Please reload the page.');
+            setErrorMsg('Security verification failed. Reload the page and try again.');
             setToken(null);
           }}
           options={{
@@ -190,7 +201,6 @@ export default function ContactForm() {
       <CustomButton
         type="submit"
         variant="primary"
-        className="w-full"
         disabled={status === 'submitting' || !token}
       >
         {status === 'submitting' ? 'Sending...' : 'Send message'}

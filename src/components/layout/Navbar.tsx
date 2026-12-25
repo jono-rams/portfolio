@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Heart, Menu } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import {
@@ -29,8 +29,8 @@ const navLinks = [
 ];
 
 /**
- * Primary top navigation bar. Sits borderless over the opening canvas, gains
- * crisp surface separation on scroll, and includes the Support CTA and theme toggle.
+ * Primary top navigation bar. Sits borderless over the opening view and gains
+ * crisp surface separation on scroll with zero layout shift on active links.
  */
 const Navbar = () => {
   const pathname = usePathname();
@@ -58,7 +58,7 @@ const Navbar = () => {
       <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-display font-bold text-[1.1875rem] tracking-[-0.03em] text-text-main hover:text-accent transition-colors duration-200 whitespace-nowrap"
+          className="font-display font-bold text-[1.125rem] tracking-[-0.03em] text-text-main hover:text-accent transition-colors duration-200 whitespace-nowrap"
         >
           Jonathan Rampersad
         </Link>
@@ -81,7 +81,7 @@ const Navbar = () => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative py-1 transition-colors duration-200 whitespace-nowrap ${
                     isActive
-                      ? 'text-text-main font-semibold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-accent'
+                      ? 'text-text-main after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-accent'
                       : 'text-text-secondary hover:text-text-main'
                   }`}
                 >
@@ -93,29 +93,27 @@ const Navbar = () => {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-text-secondary hover:text-accent transition-colors duration-200 whitespace-nowrap"
+              className="inline-flex items-center gap-1 py-1 text-text-secondary hover:text-text-main transition-colors duration-200 whitespace-nowrap"
             >
               <span>Resume</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5 pl-2 border-l border-line">
             <a
               href={GUMROAD_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={GUMROAD_PRODUCT_NAME}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-md border border-line-strong bg-surface/60 text-[length:var(--text-sm)] font-medium text-text-main hover:border-accent hover:text-accent transition-[color,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap"
+              className="inline-flex items-center gap-1 py-1 text-text-secondary hover:text-accent transition-colors duration-200 whitespace-nowrap"
             >
-              <Heart className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
               <span>Support</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-            <ThemeToggle />
-          </div>
+          </nav>
+
+          <ThemeToggle />
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex md:hidden items-center gap-1">
           <ThemeToggle />
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -123,7 +121,7 @@ const Navbar = () => {
                 variant="ghost"
                 size="icon"
                 aria-label="Open menu"
-                className="min-h-[40px] min-w-[40px] text-text-main hover:bg-surface-subtle"
+                className="h-10 w-10 text-text-main hover:bg-surface-subtle"
               >
                 <Menu className="h-5 w-5" />
               </Button>
@@ -135,7 +133,7 @@ const Navbar = () => {
               <SheetHeader className="sr-only">
                 <SheetTitle>Navigation menu</SheetTitle>
               </SheetHeader>
-              <nav aria-label="Mobile navigation" className="mt-10 flex flex-col gap-2">
+              <nav aria-label="Mobile navigation" className="mt-10 flex flex-col gap-1">
                 {navLinks.map((link) => {
                   const isActive =
                     link.href === '/'
@@ -148,7 +146,7 @@ const Navbar = () => {
                       href={link.href}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`min-h-[44px] flex items-center font-display text-[length:var(--text-body)] font-semibold transition-colors duration-200 ${
+                      className={`min-h-[44px] flex items-center font-display text-[length:var(--text-body)] font-medium transition-colors duration-200 ${
                         isActive
                           ? 'text-accent'
                           : 'text-text-main hover:text-accent'
@@ -158,27 +156,29 @@ const Navbar = () => {
                     </Link>
                   );
                 })}
-                <a
-                  href={RESUME_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="pt-4 mt-2 border-t border-line min-h-[44px] inline-flex items-center gap-1.5 text-[length:var(--text-body)] font-medium text-text-secondary hover:text-accent transition-colors duration-200"
-                >
-                  <span>Download resume</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={GUMROAD_SUPPORT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={GUMROAD_PRODUCT_NAME}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="mt-3 min-h-[44px] px-4 rounded-md border border-line-strong bg-background/60 inline-flex items-center justify-center gap-2 text-[length:var(--text-body)] font-medium text-text-main hover:border-accent hover:text-accent transition-[color,background-color,border-color] duration-200"
-                >
-                  <Heart className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Support my work</span>
-                </a>
+                <div className="pt-3 mt-3 border-t border-line flex flex-col gap-1">
+                  <a
+                    href={RESUME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="min-h-[44px] inline-flex items-center justify-between text-[length:var(--text-body)] font-medium text-text-secondary hover:text-text-main transition-colors duration-200"
+                  >
+                    <span>Download resume</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={GUMROAD_SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={GUMROAD_PRODUCT_NAME}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="min-h-[44px] inline-flex items-center justify-between text-[length:var(--text-body)] font-medium text-text-secondary hover:text-accent transition-colors duration-200"
+                  >
+                    <span>Support my work</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
               </nav>
             </SheetContent>
           </Sheet>

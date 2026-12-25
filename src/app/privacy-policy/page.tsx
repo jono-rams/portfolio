@@ -14,21 +14,18 @@ export const metadata: Metadata = {
  */
 export default function PrivacyPolicyPage() {
   return (
-    <article className="pt-28 pb-24 sm:pt-36">
+    <article className="pt-28 pb-20 sm:pt-36">
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
-        <header className="max-w-2xl pb-12 border-b border-line">
-          <h1 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-bold tracking-[-0.04em] leading-[1.02] text-text-main">
+        <header className="pb-10 border-b border-line">
+          <h1 className="font-display text-[clamp(2.25rem,4.5vw,3.25rem)] font-bold tracking-[-0.04em] leading-[1.04] text-text-main">
             Privacy policy
           </h1>
-          <p className="text-[length:var(--text-body)] text-text-secondary mt-4 max-w-[60ch]">
-            How information, cookies, analytics, and advertising are handled on jono-rams.work.
-          </p>
           <p className="text-[length:var(--text-sm)] text-text-secondary mt-3 tabular-nums">
-            Last updated: December 3, 2026
+            Updated December 3, 2026
           </p>
         </header>
 
-        <div className="mt-12 max-w-[65ch] space-y-10 text-[length:var(--text-body)] text-text-secondary leading-[1.75]">
+        <div className="mt-10 max-w-[65ch] space-y-10 text-[length:var(--text-body)] text-text-secondary leading-[1.75]">
           <section className="space-y-3">
             <h2 className="font-display text-[length:var(--text-heading)] font-bold tracking-[-0.03em] leading-[1.15] text-text-main">
               Overview

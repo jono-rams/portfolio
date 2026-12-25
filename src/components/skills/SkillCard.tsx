@@ -5,20 +5,25 @@ type SkillCardProps = {
 };
 
 /**
- * Renders a single technical capability cell inside the ruled skills grid.
+ * Renders a single technical capability block with a top hairline rule and borderless keyword list.
  */
 const SkillCard = ({ skill }: SkillCardProps) => {
   return (
-    <article className="bg-surface p-7 sm:p-8 flex flex-col h-full">
-      <h3 className="font-display text-[length:var(--text-body)] font-semibold text-text-main mb-2.5 tracking-[-0.01em]">
+    <article className="pt-5 border-t border-line flex flex-col h-full">
+      <h3 className="font-display text-[length:var(--text-body)] font-semibold text-text-main mb-2 tracking-[-0.01em]">
         {skill.name}
       </h3>
-      <p className="text-[length:var(--text-body)] text-text-secondary flex-grow mb-5 max-w-[55ch]">
+      <p className="text-[length:var(--text-body)] text-text-secondary flex-grow mb-4">
         {skill.description}
       </p>
-      <p className="text-[length:var(--text-sm)] text-text-secondary pt-4 border-t border-line">
-        {skill.keywords.join(' · ')}
-      </p>
+      <ul
+        aria-label={`${skill.name} technologies`}
+        className="flex flex-wrap gap-x-3.5 gap-y-1 text-[length:var(--text-sm)] text-text-secondary"
+      >
+        {skill.keywords.map((keyword) => (
+          <li key={keyword}>{keyword}</li>
+        ))}
+      </ul>
     </article>
   );
 };

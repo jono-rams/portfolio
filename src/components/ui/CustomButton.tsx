@@ -26,13 +26,13 @@ const CustomButton = ({
   disabled = false,
 }: ButtonProps) => {
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 px-6 py-3 text-[length:var(--text-body)] font-medium rounded-md text-center transition-[background-color,color,border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-[length:var(--text-body)] font-medium rounded-md text-center transition-[background-color,color,border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
 
   const variantStyles = {
     primary:
-      'bg-primary text-white hover:bg-primary-hover active:scale-[0.99]',
+      'bg-primary text-primary-fg hover:bg-primary-hover active:scale-[0.99]',
     secondary:
-      'bg-surface text-text-main border border-line-strong hover:border-primary hover:text-primary active:scale-[0.99]',
+      'bg-surface text-text-main hover:bg-surface-subtle active:scale-[0.99]',
   };
 
   const combinedClassName = `${baseStyles} ${variantStyles[variant]} ${className}`;

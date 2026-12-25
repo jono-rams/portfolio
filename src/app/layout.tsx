@@ -6,7 +6,6 @@ import Script from 'next/script';
 import GAnalytics from '@/components/analytics/Analytics';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { ADSENSE_CLIENT_ID, ADSENSE_SCRIPT_SRC } from '@/config/monetization';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -37,9 +36,6 @@ const THEME_INIT_SCRIPT = `
 export const metadata: Metadata = {
   title: 'Jonathan Rampersad | Software Engineer',
   description: 'Software engineering portfolio and browser-first web utilities by Jonathan Rampersad.',
-  other: {
-    'google-adsense-account': ADSENSE_CLIENT_ID,
-  },
 };
 
 /**
@@ -80,12 +76,6 @@ export default function RootLayout({
             });
           `}
         </Script>
-        <Script
-          id="google-adsense"
-          strategy="afterInteractive"
-          src={ADSENSE_SCRIPT_SRC}
-          crossOrigin="anonymous"
-        />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -6,29 +6,26 @@ import { GUMROAD_SUPPORT_URL } from '@/config/monetization';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Jonathan Rampersad',
   description:
-    'Privacy policy detailing advertising, analytics, cookies, and contact data handling on jono-rams.work.',
+    'Privacy policy detailing analytics, local storage, and contact data handling on jono-rams.work.',
 };
 
 /**
- * Privacy Policy page supporting Google AdSense policy compliance and visitor transparency.
+ * Privacy Policy page detailing visitor analytics, contact handling, and external links.
  */
 export default function PrivacyPolicyPage() {
   return (
-    <article className="pt-28 pb-24 sm:pt-36">
+    <article className="pt-28 pb-20 sm:pt-36">
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
-        <header className="max-w-2xl pb-12 border-b border-line">
-          <h1 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-bold tracking-[-0.04em] leading-[1.02] text-text-main">
+        <header className="pb-10 border-b border-line">
+          <h1 className="font-display text-[clamp(2.25rem,4.5vw,3.25rem)] font-bold tracking-[-0.04em] leading-[1.04] text-text-main">
             Privacy policy
           </h1>
-          <p className="text-[length:var(--text-body)] text-text-secondary mt-4 max-w-[60ch]">
-            How information, cookies, analytics, and advertising are handled on jono-rams.work.
-          </p>
           <p className="text-[length:var(--text-sm)] text-text-secondary mt-3 tabular-nums">
-            Last updated: December 3, 2026
+            Updated December 3, 2026
           </p>
         </header>
 
-        <div className="mt-12 max-w-[65ch] space-y-10 text-[length:var(--text-body)] text-text-secondary leading-[1.75]">
+        <div className="mt-10 max-w-[65ch] space-y-10 text-[length:var(--text-body)] text-text-secondary leading-[1.75]">
           <section className="space-y-3">
             <h2 className="font-display text-[length:var(--text-heading)] font-bold tracking-[-0.03em] leading-[1.15] text-text-main">
               Overview
@@ -37,42 +34,6 @@ export default function PrivacyPolicyPage() {
               This privacy policy explains what data is collected when you visit jono-rams.work and
               its companion browser utilities hosted on subdomains of jono-rams.work. This portfolio
               is operated by Jonathan Rampersad.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display text-[length:var(--text-heading)] font-bold tracking-[-0.03em] leading-[1.15] text-text-main">
-              Google AdSense and advertising cookies
-            </h2>
-            <p>
-              This site uses Google AdSense to display advertisements. Third-party vendors,
-              including Google, use cookies to serve ads based on a visitor&apos;s prior visits to
-              this website or other websites on the internet.
-            </p>
-            <p>
-              Google&apos;s use of advertising cookies enables it and its partners to serve ads to
-              visitors based on their visits to this site and other sites across the web. You may
-              opt out of personalized advertising at any time through{' '}
-              <a
-                href="https://adssettings.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-accent hover:text-accent-hover transition-colors duration-200 underline underline-offset-4"
-              >
-                <span>Google Ads Settings</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>{' '}
-              or opt out of third-party vendor cookies for personalized advertising via{' '}
-              <a
-                href="https://optout.aboutads.info/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-accent hover:text-accent-hover transition-colors duration-200 underline underline-offset-4"
-              >
-                <span>aboutads.info</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-              .
             </p>
           </section>
 

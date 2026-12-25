@@ -6,11 +6,11 @@ import { GUMROAD_SUPPORT_URL } from '@/config/monetization';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Jonathan Rampersad',
   description:
-    'Privacy policy detailing advertising, analytics, cookies, and contact data handling on jono-rams.work.',
+    'Privacy policy detailing analytics, local storage, and contact data handling on jono-rams.work.',
 };
 
 /**
- * Privacy Policy page supporting Google AdSense policy compliance and visitor transparency.
+ * Privacy Policy page detailing visitor analytics, contact handling, and external links.
  */
 export default function PrivacyPolicyPage() {
   return (
@@ -34,42 +34,6 @@ export default function PrivacyPolicyPage() {
               This privacy policy explains what data is collected when you visit jono-rams.work and
               its companion browser utilities hosted on subdomains of jono-rams.work. This portfolio
               is operated by Jonathan Rampersad.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display text-[length:var(--text-heading)] font-bold tracking-[-0.03em] leading-[1.15] text-text-main">
-              Google AdSense and advertising cookies
-            </h2>
-            <p>
-              This site uses Google AdSense to display advertisements. Third-party vendors,
-              including Google, use cookies to serve ads based on a visitor&apos;s prior visits to
-              this website or other websites on the internet.
-            </p>
-            <p>
-              Google&apos;s use of advertising cookies enables it and its partners to serve ads to
-              visitors based on their visits to this site and other sites across the web. You may
-              opt out of personalized advertising at any time through{' '}
-              <a
-                href="https://adssettings.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-accent hover:text-accent-hover transition-colors duration-200 underline underline-offset-4"
-              >
-                <span>Google Ads Settings</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>{' '}
-              or opt out of third-party vendor cookies for personalized advertising via{' '}
-              <a
-                href="https://optout.aboutads.info/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-accent hover:text-accent-hover transition-colors duration-200 underline underline-offset-4"
-              >
-                <span>aboutads.info</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-              .
             </p>
           </section>
 

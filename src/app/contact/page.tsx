@@ -1,21 +1,17 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { getContactPageContent } from '@/lib/data';
 import ContactForm from '@/components/forms/ContactForm';
-import AdSlot from '@/components/monetization/AdSlot';
-import { ADSENSE_SLOTS } from '@/config/monetization';
 
 export const revalidate = 3600;
 
 /**
- * Contact page combining the verified message form, direct communication links,
- * and a zero-CLS inline advertisement slot below the main content.
+ * Contact page combining the verified message form and direct communication links.
  */
 export default async function ContactPage() {
   const content = await getContactPageContent();
 
   return (
-    <>
-      <section id="contact" className="pt-28 pb-16 sm:pt-36">
+    <section id="contact" className="pt-28 pb-20 sm:pt-36">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <h1 className="font-display text-[clamp(2.25rem,4.5vw,3.25rem)] font-bold tracking-[-0.04em] leading-[1.04] text-text-main mb-12">
             Contact
@@ -81,13 +77,6 @@ export default async function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      <AdSlot
-        slot={ADSENSE_SLOTS.contactInline}
-        format="horizontal"
-        className="py-8 border-t border-line"
-      />
-    </>
+    </section>
   );
 }

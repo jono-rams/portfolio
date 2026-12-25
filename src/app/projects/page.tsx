@@ -1,15 +1,12 @@
 import { Suspense } from 'react';
 import { getProjects } from '@/lib/data';
 import ProjectList from '@/components/projects/ProjectList';
-import AdSlot from '@/components/monetization/AdSlot';
 import WebToolsSection from '@/components/sections/WebToolsSection';
-import { ADSENSE_SLOTS } from '@/config/monetization';
 
 export const revalidate = 3600;
 
 /**
- * Projects archive page displaying Firestore-backed projects, a zero-CLS ad slot,
- * and the Free Web Tools grid.
+ * Projects archive page displaying Firestore-backed projects and the Free Web Tools grid.
  */
 export default async function ProjectsPage() {
   const projects = await getProjects();
@@ -32,12 +29,6 @@ export default async function ProjectsPage() {
           </Suspense>
         </div>
       </section>
-
-      <AdSlot
-        slot={ADSENSE_SLOTS.projectsInline}
-        format="horizontal"
-        className="py-8 border-t border-line"
-      />
 
       <Suspense fallback={null}>
         <WebToolsSection variant="grid" />

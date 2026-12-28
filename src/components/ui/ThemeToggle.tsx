@@ -1,40 +1,56 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
 type Theme = 'dark' | 'light';
+
+const emptySubscribe = () => () => {};
+
+function subscribeToTheme(callback: () => void) {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== 'theme') return;
+    const next: Theme = event.newValue === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new CustomEvent('theme-change', { detail: next }));
+    callback();
+  };
+
+  window.addEventListener('theme-change', callback);
+  window.addEventListener('storage', onStorage);
+
+  return () => {
+    window.removeEventListener('theme-change', callback);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'dark';
+}
 
 /**
  * Accessible theme toggle switching between dark and light themes,
  * persisting preference to localStorage and staying in sync across tabs.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('dark');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const readCurrent = (): Theme =>
-      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-
-    setTheme(readCurrent());
-    setMounted(true);
-
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== 'theme') return;
-      const next: Theme = event.newValue === 'light' ? 'light' : 'dark';
-      setTheme(next);
-      document.documentElement.dataset.theme = next;
-      window.dispatchEvent(new CustomEvent('theme-change', { detail: next }));
-    };
-
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem('theme', next);

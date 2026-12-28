@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { Project } from '@/lib/types';
 import CustomButton from '@/components/ui/CustomButton';
@@ -18,21 +18,14 @@ const INITIAL_VISIBLE_COUNT = 6;
  */
 const ProjectList = ({ projects }: ProjectListProps) => {
   const searchParams = useSearchParams();
-  const [activeFilter, setActiveFilter] = useState<string>('All');
   const [showAll, setShowAll] = useState(false);
 
-  useEffect(() => {
-    const param = searchParams.get('category');
-    if (param && CATEGORIES.some((c) => c.toLowerCase() === param.toLowerCase())) {
-      const matched = CATEGORIES.find((c) => c.toLowerCase() === param.toLowerCase())!;
-      setActiveFilter(matched);
-    } else {
-      setActiveFilter('All');
-    }
-  }, [searchParams]);
+  const param = searchParams.get('category');
+  const activeFilter =
+    (param && CATEGORIES.find((c) => c.toLowerCase() === param.toLowerCase())) ||
+    'All';
 
   const handleFilterChange = (category: string) => {
-    setActiveFilter(category);
     setShowAll(false);
     const url = new URL(window.location.href);
     if (category === 'All') {

@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { Github } from '@/components/icons/BrandIcons';
 import type { Project } from '@/lib/types';
 import { trackProjectClick } from '@/lib/gtag';
 import { siteClicked } from '@/lib/analytics';

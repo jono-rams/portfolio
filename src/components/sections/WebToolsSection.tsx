@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -88,20 +87,15 @@ type WebToolsSectionProps = {
  */
 export default function WebToolsSection({ variant = 'grid' }: WebToolsSectionProps) {
   const searchParams = useSearchParams();
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (variant !== 'interactive') return;
-    const toolParam = searchParams.get('tool')?.toLowerCase();
-    if (!toolParam) return;
-    const foundIndex = FREE_WEB_TOOLS.findIndex((t) => t.slug === toolParam);
-    if (foundIndex !== -1) {
-      setActiveIndex(foundIndex);
-    }
-  }, [searchParams, variant]);
+  const toolParam =
+    variant === 'interactive' ? searchParams.get('tool')?.toLowerCase() : null;
+  const foundIndex = toolParam
+    ? FREE_WEB_TOOLS.findIndex((t) => t.slug === toolParam)
+    : -1;
+  const activeIndex = foundIndex !== -1 ? foundIndex : 0;
 
   const handleSelectTool = (index: number) => {
-    setActiveIndex(index);
     const slug = FREE_WEB_TOOLS[index].slug;
     const url = new URL(window.location.href);
     url.searchParams.set('tool', slug);

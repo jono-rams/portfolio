@@ -1,8 +1,21 @@
 'use client';
 
-import { useEffect, useState, FormEvent } from 'react';
+import { useState, useSyncExternalStore, FormEvent } from 'react';
 import { Turnstile } from '@marsidev/react-turnstile';
 import CustomButton from '../ui/CustomButton';
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener('theme-change', callback);
+  return () => window.removeEventListener('theme-change', callback);
+}
+
+function getThemeSnapshot(): 'dark' | 'light' {
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+}
+
+function getServerThemeSnapshot(): 'dark' | 'light' {
+  return 'dark';
+}
 
 /**
  * Contact form protected by Cloudflare Turnstile and backed by /api/contact.
@@ -12,20 +25,11 @@ export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [token, setToken] = useState<string | null>(null);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-
-  useEffect(() => {
-    const readTheme = () =>
-      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    setTheme(readTheme());
-
-    const onThemeChange = (event: Event) => {
-      const customEvent = event as CustomEvent<'dark' | 'light'>;
-      setTheme(customEvent.detail === 'light' ? 'light' : 'dark');
-    };
-    window.addEventListener('theme-change', onThemeChange);
-    return () => window.removeEventListener('theme-change', onThemeChange);
-  }, []);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

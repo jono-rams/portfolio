@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { Github, Linkedin } from '@/components/icons/BrandIcons';
 import { getContactPageContent } from '@/lib/data';
 import ContactForm from '@/components/forms/ContactForm';
 
